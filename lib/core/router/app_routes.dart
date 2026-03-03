@@ -1,5 +1,5 @@
-/// Centralized route names và paths - single source of truth
-/// Tránh hard-code paths, dễ maintain và refactor
+/// Centralized route names and paths - single source of truth
+/// Avoid hard-coding paths, easy to maintain and refactor
 abstract final class AppRouteName {
   AppRouteName._();
 

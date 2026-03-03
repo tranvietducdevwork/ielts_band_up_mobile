@@ -12,13 +12,13 @@ final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
 
-/// GoRouter configuration - best practice: tách riêng, dễ test và maintain
+/// GoRouter configuration - best practice: separated, easy to test and maintain
 GoRouter createAppRouter({AuthState? authState, Talker? talker}) {
   final auth = authState ?? AuthState();
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutePath.splash,
-    debugLogDiagnostics: false, // Tắt log GoRouter - TalkerRouteObserver đã log route
+    debugLogDiagnostics: false, // Disable GoRouter log - TalkerRouteObserver logs routes
     refreshListenable: auth,
     redirect: (context, state) => _redirect(context, state, auth),
     observers: talker != null ? [TalkerRouteObserver(talker)] : [],
@@ -48,8 +48,8 @@ GoRouter createAppRouter({AuthState? authState, Talker? talker}) {
   );
 }
 
-/// Redirect logic: bảo vệ routes cần auth
-/// Splash tự xử lý điều hướng sau khi hiển thị (trong SplashScreen)
+/// Redirect logic: protect auth-required routes
+/// Splash handles its own navigation after display (in SplashScreen)
 String? _redirect(
   BuildContext context,
   GoRouterState state,
@@ -60,16 +60,17 @@ String? _redirect(
   final isOnLogin = state.matchedLocation == AppRoutePath.login;
   final isOnTalker = state.matchedLocation == AppRoutePath.talker;
 
-  // Splash giữ nguyên - screen tự navigate sau delay
+  // Splash - let screen handle its own navigation after delay
   if (isOnSplash) return null;
 
-  // Talker (logs) - cho phép truy cập mọi lúc (màn debug)
+  // Talker (logs) - allow access anytime (debug screen)
   if (isOnTalker) return null;
 
-  // Chưa đăng nhập nhưng cố truy cập route protected -> redirect login
-  if (!isLoggedIn && !isOnLogin) {
-    return AppRoutePath.login;
-  }
+  // Logged in but on Login -> redirect to Home
+  if (isLoggedIn && isOnLogin) return AppRoutePath.home;
+
+  // Not logged in but accessing protected route -> redirect to Login
+  if (!isLoggedIn && !isOnLogin) return AppRoutePath.login;
 
   return null;
 }

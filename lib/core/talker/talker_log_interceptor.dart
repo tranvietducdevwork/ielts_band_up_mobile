@@ -3,26 +3,26 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-/// Chuyển mọi print/debugPrint sang Talker để log thống nhất
+/// Redirect all print/debugPrint to Talker for unified logging
 void setupTalkerLogInterceptor() {
   debugPrint = (String? message, {int? wrapWidth}) {
     if (message != null && message.isNotEmpty) {
-      // ignore: avoid_print - Cố ý dùng print để Zone intercept chuyển sang Talker
+      // ignore: avoid_print - Intentional: use print so Zone intercepts and forwards to Talker
       print(message);
     }
   };
 }
 
-/// ZoneSpecification để intercept print() và forward sang Talker
+/// ZoneSpecification to intercept print() and forward to Talker
 ZoneSpecification createTalkerZoneSpecification(Talker talker) {
   return ZoneSpecification(
     print: (self, parent, zone, line) {
-      // Log từ Talker - cho qua console, không forward (tránh loop)
+      // Log from Talker - pass through to console, do not forward (avoid loop)
       if (line.contains('[Talker]')) {
         parent.print(zone, line);
         return;
       }
-      // Log từ thư viện khác - chuyển sang Talker, không in trực tiếp
+      // Log from other libraries - forward to Talker, do not print directly
       talker.verbose('[External] $line');
     },
   );

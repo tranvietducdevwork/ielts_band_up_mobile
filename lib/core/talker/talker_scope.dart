@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-/// InheritedWidget để truyền Talker xuống cây widget
-/// Sử dụng: TalkerScope.of(context).info('message')
+/// InheritedWidget to provide Talker down the widget tree
+/// Usage: TalkerScope.of(context).info('message')
 class TalkerScope extends InheritedWidget {
   const TalkerScope({
     required this.talker,

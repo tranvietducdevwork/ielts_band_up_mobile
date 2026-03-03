@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'auth_state.dart';
 
-/// InheritedWidget để truyền AuthState xuống cây widget
+/// InheritedWidget to provide AuthState down the widget tree
 class AuthScope extends InheritedWidget {
   const AuthScope({
     required this.authState,

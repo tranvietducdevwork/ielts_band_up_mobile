@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import 'app_routes.dart';
 
-/// Extension methods cho navigation - gọi ngắn gọn hơn
-/// Sử dụng: context.goToHome() thay vì context.goNamed(AppRouteName.home)
+/// Extension methods for navigation - shorter calls
+/// Usage: context.goToHome() instead of context.goNamed(AppRouteName.home)
 extension AppRouterExtensions on BuildContext {
   void goToSplash() => goNamed(AppRouteName.splash);
   void goToLogin() => goNamed(AppRouteName.login);

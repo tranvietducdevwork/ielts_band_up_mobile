@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../router/app_routes.dart';
 
-/// FAB để mở Talker logs. Ẩn khi ở Splash hoặc Talker.
+/// FAB to open Talker logs. Hidden when on Splash or Talker screen.
 class TalkerFab extends StatefulWidget {
   const TalkerFab({super.key, required this.router});
 
